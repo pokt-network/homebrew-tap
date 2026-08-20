@@ -5,41 +5,65 @@
 class PocketAp < Formula
   desc "Self-hosted, drop-in RPC proxy for Pocket Network's Shannon protocol"
   homepage "https://github.com/pokt-network/pocket-ap"
-  version "0.1.1"
+  version "0.1.2"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.1/pocket-ap_darwin_amd64.tar.gz"
-      sha256 "7f3c9365af2e2362fcf4c307fd46a63563b2a65cf9dad06c401e9d013d6266fc"
+      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.2/pocket-ap_darwin_amd64.tar.gz"
+      sha256 "7530f21e87ea5cea67b40cf71b37fdefa75b669ed706d8714824d98408d4f7d8"
 
       define_method(:install) do
         bin.install "pocket-ap"
+        # The archive also carries the example config and its schema, and without
+        # these two lines brew is the ONLY install path that throws them away — a
+        # brew user would have a binary and nothing to point -config at. They land
+        # in pkgshare, which `brew --prefix pocket-ap` locates.
+        pkgshare.install "config.example.yaml"
+        pkgshare.install "config.schema.yaml"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.1/pocket-ap_darwin_arm64.tar.gz"
-      sha256 "b37431a45ac16b184694ba7bb734b469eb9c88c6001c12ce7a0dfd9530ef8a40"
+      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.2/pocket-ap_darwin_arm64.tar.gz"
+      sha256 "682f8ca859856bcae854ccdd614c75a64fde8471c452ff1eaa53f32b1805776b"
 
       define_method(:install) do
         bin.install "pocket-ap"
+        # The archive also carries the example config and its schema, and without
+        # these two lines brew is the ONLY install path that throws them away — a
+        # brew user would have a binary and nothing to point -config at. They land
+        # in pkgshare, which `brew --prefix pocket-ap` locates.
+        pkgshare.install "config.example.yaml"
+        pkgshare.install "config.schema.yaml"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.1/pocket-ap_linux_amd64.tar.gz"
-      sha256 "1c528085065dcf96b76f75b0524149b7ae3b3578cb14aed1ecc0bbb98cdbb834"
+      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.2/pocket-ap_linux_amd64.tar.gz"
+      sha256 "80a574a8eb9c4e1b5e26b118c0f684238412f97f70fecf18d3e11c7f3f631abe"
       define_method(:install) do
         bin.install "pocket-ap"
+        # The archive also carries the example config and its schema, and without
+        # these two lines brew is the ONLY install path that throws them away — a
+        # brew user would have a binary and nothing to point -config at. They land
+        # in pkgshare, which `brew --prefix pocket-ap` locates.
+        pkgshare.install "config.example.yaml"
+        pkgshare.install "config.schema.yaml"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.1/pocket-ap_linux_arm64.tar.gz"
-      sha256 "5468b8bc66563050a9c4ebcf584f448ed9157c464d9531cc02e7882951bef9f3"
+      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.2/pocket-ap_linux_arm64.tar.gz"
+      sha256 "d4644a941d69c48997f7ccd3332ba49e95730486e85c552d29a4c798b4b6bb31"
       define_method(:install) do
         bin.install "pocket-ap"
+        # The archive also carries the example config and its schema, and without
+        # these two lines brew is the ONLY install path that throws them away — a
+        # brew user would have a binary and nothing to point -config at. They land
+        # in pkgshare, which `brew --prefix pocket-ap` locates.
+        pkgshare.install "config.example.yaml"
+        pkgshare.install "config.schema.yaml"
       end
     end
   end
