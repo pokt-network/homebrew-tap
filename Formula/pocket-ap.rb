@@ -5,13 +5,13 @@
 class PocketAp < Formula
   desc "Self-hosted, drop-in RPC proxy for Pocket Network's Shannon protocol"
   homepage "https://github.com/pokt-network/pocket-ap"
-  version "0.1.2"
+  version "0.1.3"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.2/pocket-ap_darwin_amd64.tar.gz"
-      sha256 "7530f21e87ea5cea67b40cf71b37fdefa75b669ed706d8714824d98408d4f7d8"
+      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.3/pocket-ap_darwin_amd64.tar.gz"
+      sha256 "7c64fd09148fe93eafe1be7b25a42967c6e500f59bf1ee2fb6b3aba8fdf7700e"
 
       define_method(:install) do
         bin.install "pocket-ap"
@@ -24,8 +24,8 @@ class PocketAp < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.2/pocket-ap_darwin_arm64.tar.gz"
-      sha256 "682f8ca859856bcae854ccdd614c75a64fde8471c452ff1eaa53f32b1805776b"
+      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.3/pocket-ap_darwin_arm64.tar.gz"
+      sha256 "c66d90aac8f2659364dd2e826a4fd9d8f4c1ef71deacef066390fbf08afa535a"
 
       define_method(:install) do
         bin.install "pocket-ap"
@@ -41,8 +41,8 @@ class PocketAp < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.2/pocket-ap_linux_amd64.tar.gz"
-      sha256 "80a574a8eb9c4e1b5e26b118c0f684238412f97f70fecf18d3e11c7f3f631abe"
+      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.3/pocket-ap_linux_amd64.tar.gz"
+      sha256 "eaf21c10a0995bb4ceafa0ee8de82b728bee5ce12efca307a154974e51cf7210"
       define_method(:install) do
         bin.install "pocket-ap"
         # The archive also carries the example config and its schema, and without
@@ -54,8 +54,8 @@ class PocketAp < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.2/pocket-ap_linux_arm64.tar.gz"
-      sha256 "d4644a941d69c48997f7ccd3332ba49e95730486e85c552d29a4c798b4b6bb31"
+      url "https://github.com/pokt-network/pocket-ap/releases/download/v0.1.3/pocket-ap_linux_arm64.tar.gz"
+      sha256 "3d7c358751fb8156c4f078797b92691ef567e3000d8012f575bb3042adee03c9"
       define_method(:install) do
         bin.install "pocket-ap"
         # The archive also carries the example config and its schema, and without
